@@ -1,0 +1,12 @@
+# Fields: date, outlet, title, optional: url
+- date: "2021-06-30"
+  outlet: HackerNoon
+  title: "#MyStartInTech: An Interview With Jon Gottfried, Co-Founder of Major League Hacking"
+  url: https://hackernoon.com/mystartintech-an-interview-with-jon-gottfried-co-founder-or-major-league-hacking-1z1j37l0
+- date: "2014-03-31"
+  outlet: US News
+  title: "A Tale of Two Startups: Tech Entrepreneurship Grows Up"
+- date: "2014-03-14"
+  outlet: Forbes
+  title: How To Run A Winning Hackathon
+  url: http://www.forbes.com/sites/sungardas/2014/03/14/how-to-run-a-winning-hackathon/

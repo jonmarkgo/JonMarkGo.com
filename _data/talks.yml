@@ -1,0 +1,24 @@
+# Talks, panels, keynotes. Newest first is automatic; order here doesn't matter.
+# Fields: date (YYYY / YYYY-MM / YYYY-MM-DD), title, event, type
+#   (talk keynote panel workshop demo livestream fireside judge),
+#   optional: location, url, video_url, slides_url, featured (true/false)
+- date: "2023-09-07"
+  title: DevRel insights from 650k developers
+  event: DevRelCon London
+  type: talk
+  location: London, UK
+  url: https://developerrelations.com/talks/devrel-insights-from-650k-developers
+- date: "2020-06"
+  title: Iterating on developer marketing… with metrics!
+  event: DevRelCon Earth
+  type: talk
+  location: Online
+  url: https://developerrelations.com/talks/iterating-on-developer-marketing-with-metrics
+  slides_url: https://www.slideshare.net/slideshow/iterating-on-developer-marketing-with-metrics/236909142
+- date: "2013-06"
+  title: The history of the hackathon, and a much longer title to check that long lines wrap cleanly on narrow phone screens
+  event: Open Tech NYC
+  type: talk
+  location: New York, NY
+  video_url: https://vimeo.com/68314739
+  slides_url: https://www.slideshare.net/slideshow/the-history-of-hackathons/23756832

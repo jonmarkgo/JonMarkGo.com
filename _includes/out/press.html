@@ -1,0 +1,21 @@
+{%- comment -%} Press, newest first. Full page groups by year; with limit it's a flat short list. {%- endcomment -%}
+{%- assign rows = site.data.press | sort: "date" | reverse -%}
+{%- if include.limit -%}
+<ul class="rows">
+{%- for p in rows limit: include.limit %}
+  <li data-date="{{ p.date }}"><span class="d">{{ p.date | slice: 0, 7 }}</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %} <span class="meta">— {{ p.outlet }}</span></span><span></span></li>
+{%- endfor %}
+</ul>
+{% include more.html total=rows.size shown=include.limit path="/press/" label="press" %}
+{%- else -%}
+<p class="dim">{{ rows.size }} articles, {{ rows.last.date | slice: 0, 4 }}–{{ rows.first.date | slice: 0, 4 }}</p>
+{%- assign years = rows | group_by_exp: "p", "p.date | slice: 0, 4" -%}
+{%- for y in years %}
+<h2>{{ y.name }}</h2>
+<ul class="rows">
+{%- for p in y.items %}
+  <li data-date="{{ p.date }}"><span class="d">{{ p.date | slice: 0, 7 }}</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %} <span class="meta">— {{ p.outlet }}</span></span><span></span></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
+{%- endif -%}

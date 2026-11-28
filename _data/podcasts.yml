@@ -1,0 +1,14 @@
+# Fields: date, show, title (episode), optional: url, host (true for Jon's own show)
+- date: "2023"
+  show: The State of Developer Education
+  title: Host of the series
+  url: https://podcasts.apple.com/us/podcast/the-state-of-developer-education/id1658813805
+  host: true
+- date: "2019-12-17"
+  show: The Stack Overflow Podcast
+  title: Time for some Major League Hacking
+  url: https://stackoverflow.blog/2019/12/17/podcast-time-for-some-major-league-hacking/
+- date: "2019-08-01"
+  show: Software Engineering Daily
+  title: Hackathons with Jonathan Gottfried
+  url: https://softwareengineeringdaily.com/podcasts/hackathons-with-jonathan-gottfried/

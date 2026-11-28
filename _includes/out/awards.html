@@ -1,0 +1,9 @@
+{%- comment -%} Awards and honors, newest first. Param: limit (optional) {%- endcomment -%}
+{%- assign rows = site.data.awards | sort: "date" | reverse -%}
+{%- assign lim = include.limit | default: 100000 -%}
+<ul class="list">
+{%- for a in rows limit: lim %}
+  <li data-date="{{ a.date }}">{% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %} <span class="dim">· {{ a.issuer }} · {{ a.date | slice: 0, 4 }}</span></li>
+{%- endfor %}
+</ul>
+{%- if include.limit %}{% include more.html total=rows.size shown=include.limit path="/awards/" label="awards" %}{% endif -%}

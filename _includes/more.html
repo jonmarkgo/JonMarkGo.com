@@ -1,0 +1,4 @@
+{%- comment -%} "… N more" footer for truncated lists. Params: total, shown, path, label {%- endcomment -%}
+{%- if include.total > include.shown -%}
+<p class="dim">… {{ include.total | minus: include.shown }} more: <a href="{{ include.path | relative_url }}">{{ include.label }}</a></p>
+{%- endif -%}

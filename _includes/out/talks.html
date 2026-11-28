@@ -1,0 +1,9 @@
+{%- comment -%} Talks, newest first. Params: limit (optional), featured_first (optional) {%- endcomment -%}
+{%- assign rows = site.data.talks | sort: "date" | reverse -%}
+{%- assign lim = include.limit | default: 100000 -%}
+<ul class="rows">
+{%- for t in rows limit: lim %}
+  <li data-date="{{ t.date }}"><span class="d">{{ t.date | slice: 0, 7 }}</span><span>{% if t.url %}<a href="{{ t.url }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %} <span class="meta">— {{ t.event }}</span></span><span class="tag">{% if t.video_url %}<a href="{{ t.video_url }}">[video]</a> {% endif %}{% if t.slides_url %}<a href="{{ t.slides_url }}">[slides]</a>{% endif %}{% unless t.video_url or t.slides_url %}[{{ t.type }}]{% endunless %}</span></li>
+{%- endfor %}
+</ul>
+{%- if include.limit %}{% include more.html total=rows.size shown=include.limit path="/talks/" label="talks" %}{% endif -%}

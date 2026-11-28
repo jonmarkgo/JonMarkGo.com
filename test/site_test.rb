@@ -58,4 +58,52 @@ class SiteTest < Minitest::Test
       end
     end
   end
+
+  # --- Task 3: data and list pages ---
+
+  LISTS = { "talks" => %w[date title event type], "podcasts" => %w[date show title],
+            "press" => %w[date outlet title], "awards" => %w[date title issuer],
+            "writing" => %w[date title venue url] }.freeze
+  DATE = /\A\d{4}(-\d{2}(-\d{2})?)?\z/
+
+  def test_data_files_valid
+    LISTS.each do |name, required|
+      YAML.safe_load_file("_data/#{name}.yml").each_with_index do |row, i|
+        where = "_data/#{name}.yml entry #{i + 1} (#{row['title'].inspect})"
+        required.each { |k| refute row[k].to_s.strip.empty?, "#{where}: missing #{k}" }
+        assert_match DATE, row["date"].to_s, "#{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD"
+        %w[url video_url slides_url].each do |k|
+          assert_match %r{\Ahttps?://}, row[k], "#{where}: #{k} needs http(s)://" if row[k]
+        end
+      end
+    end
+  end
+
+  def test_list_pages_show_every_item_without_js
+    LISTS.each_key do |name|
+      text = visible(page(name)).text
+      YAML.safe_load_file("_data/#{name}.yml").each do |row|
+        assert_includes text, row["title"], "/#{name}/ missing #{row['title']}"
+      end
+    end
+  end
+
+  def test_lists_newest_first
+    dates = visible(page("talks")).css("[data-date]").map { _1["data-date"] }
+    assert_equal dates.sort.reverse, dates
+  end
+
+  def test_press_grouped_by_year
+    years = visible(page("press")).css("h2").map(&:text).grep(/\A\d{4}\z/)
+    assert_equal years.sort.reverse, years
+    refute_empty years
+  end
+
+  def test_item_without_url_renders_unlinked
+    row = YAML.safe_load_file("_data/press.yml").find { !_1["url"] }
+    skip "no url-less press row in the data right now" unless row
+    node = visible(page("press")).xpath("//*[contains(text(), #{row['title'].to_json})]").first
+    assert node, "url-less press title not rendered"
+    refute node.ancestors("a").any?
+  end
 end

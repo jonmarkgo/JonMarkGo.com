@@ -1,0 +1,13 @@
+{%- comment -%} Podcasts: Jon's own show(s) first, then guest spots newest first. Param: limit (optional) {%- endcomment -%}
+{%- assign hosted = site.data.podcasts | where: "host", true -%}
+{%- assign guest = site.data.podcasts | where_exp: "p", "p.host != true" | sort: "date" | reverse -%}
+{%- assign lim = include.limit | default: 100000 -%}
+<ul class="rows">
+{%- for p in hosted %}
+  <li data-date="{{ p.date }}"><span class="d">host</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.show }}</a>{% else %}{{ p.show }}{% endif %} <span class="meta">— {{ p.title }}</span></span><span></span></li>
+{%- endfor %}
+{%- for p in guest limit: lim %}
+  <li data-date="{{ p.date }}"><span class="d">{{ p.date | slice: 0, 7 }}</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.show }}</a>{% else %}{{ p.show }}{% endif %} <span class="meta">— {{ p.title }}</span></span><span></span></li>
+{%- endfor %}
+</ul>
+{%- if include.limit %}{% include more.html total=guest.size shown=include.limit path="/podcasts/" label="podcasts" %}{% endif -%}
