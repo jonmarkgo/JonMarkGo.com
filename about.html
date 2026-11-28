@@ -1,0 +1,32 @@
+---
+layout: terminal
+title: About · speaker kit
+description: Bios and headshot for event organizers and press. Jon Gottfried, co-founder of Major League Hacking.
+command: cat bio.txt
+permalink: /about/
+---
+{%- comment -%} Bio copy is placeholder until Jon approves it (plan Task 7). {%- endcomment -%}
+<div class="blk">
+  <h2>Short bio <button class="cmd" data-copy="#bio-short" hidden>copy</button></h2>
+  <blockquote id="bio-short">Jon Gottfried is co-founder of Major League Hacking (MLH), the community where developers learn by building. Since 2013 he has helped grow MLH from student hackathons into a developer community that now includes DEV. He hosts The State of Developer Education podcast and was named to the Forbes 30 Under 30 list in Education.</blockquote>
+
+  <h2>Long bio <button class="cmd" data-copy="#bio-long" hidden>copy</button></h2>
+  <blockquote id="bio-long">Jon Gottfried is co-founder of Major League Hacking (MLH), the community where developers learn by building. Since co-founding MLH in 2013, he has worked on hackathons, the MLH Fellowship and developer education programs, and in 2026 MLH acquired the developer community platform DEV. He speaks and writes about hackathons, developer relations and building communities that last, at events including SXSW, DevRelCon, All Things Open and SREcon, and on podcasts such as Software Engineering Daily and the Stack Overflow Podcast. He also hosts MLH's podcast, The State of Developer Education. Before MLH, Jon was a developer evangelist at Twilio. In 2017 he was named to the Forbes 30 Under 30 list in Education and to Stony Brook University's 40 Under Forty. He lives in New York, and in 2023 he competed on The Great American Baking Show.</blockquote>
+
+  <h2>Headshot</h2>
+  <img class="headshot" src="{{ '/assets/img/jon-gottfried-headshot-400.jpg' | relative_url }}" width="267" height="400" alt="Jon Gottfried, smiling, in a parrot-print shirt">
+  <p><a href="{{ '/assets/img/jon-gottfried-headshot.jpg' | relative_url }}" download>download high-res (1333×2000 jpg)</a></p>
+
+  <p class="dim">Inviting Jon to speak? See <a href="{{ '/contact/' | relative_url }}">contact</a>.</p>
+</div>
+<script>
+  document.querySelectorAll("[data-copy]").forEach(b => {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.querySelector(b.dataset.copy).textContent.trim());
+      b.textContent = "copied";
+      setTimeout(() => (b.textContent = "copy"), 1500);
+    });
+  });
+</script>

@@ -150,4 +150,32 @@ class SiteTest < Minitest::Test
     assert_includes ld["alternateName"], "Jonathan Gottfried"
     assert_includes ld["sameAs"], "https://github.com/jonmarkgo"
   end
+
+  # --- Task 5: speaker kit, contact, headshot ---
+
+  def test_speaker_kit
+    doc = visible(page("about"))
+    short, long = doc.at("#bio-short").text.split.size, doc.at("#bio-long").text.split.size
+    assert_includes 35..70, short
+    assert_includes 110..200, long
+    assert doc.at('a[href$="jon-gottfried-headshot.jpg"][download]')
+    assert doc.at('img[src$="jon-gottfried-headshot-400.jpg"][alt*="Jon Gottfried"]')
+  end
+
+  def test_headshots_processed
+    { "assets/img/jon-gottfried-headshot.jpg" => 1900..2100,
+      "assets/img/jon-gottfried-headshot-400.jpg" => 390..410 }.each do |f, range|
+      assert File.exist?(f), "#{f} missing"
+      w, h = `magick identify -format "%w %h" #{f}`.split.map(&:to_i)
+      assert h > w, "#{f} should be portrait (rotation baked in)"
+      assert_includes range, h
+      refute_includes File.binread(f, 65_536), "Exif\0\0", "#{f} still has EXIF metadata"
+    end
+  end
+
+  def test_contact_page
+    doc = visible(page("contact"))
+    assert doc.at('a[href="mailto:hello@jonmarkgo.com"]')
+    assert_match(/speaking/i, doc.text)
+  end
 end
