@@ -106,4 +106,48 @@ class SiteTest < Minitest::Test
     assert node, "url-less press title not rendered"
     refute node.ancestors("a").any?
   end
+
+  # --- Task 4: homepage and SEO ---
+
+  def test_homepage_static_content
+    doc = visible(page(""))
+    text = doc.text
+    assert_includes text, "Jon Gottfried"
+    assert_includes text, "Major League Hacking"
+    assert_includes text, "#{Time.now.year - 2013} years"
+    YAML.safe_load_file("_data/awards.yml").each { |a| assert_includes text, a["title"] }
+    expected = [5, YAML.safe_load_file("_data/talks.yml").size].min
+    assert_equal expected, doc.css("#home-talks [data-date]").size
+  end
+
+  def test_homepage_featured_talks_first
+    talks = YAML.safe_load_file("_data/talks.yml")
+    featured = talks.select { _1["featured"] }.map { _1["title"] }
+    skip "no featured talks in the data" if featured.empty?
+    shown = visible(page("")).css("#home-talks [data-date]").map(&:text)
+    featured.first(5).each_with_index { |t, i| assert_includes shown[i], t }
+  end
+
+  def test_homepage_links_and_email
+    doc = visible(page(""))
+    assert doc.at('a[href="mailto:hello@jonmarkgo.com"]')
+    YAML.safe_load_file("_config.yml")["links"].each { |l| assert doc.at("a[href='#{l['url']}']"), l["label"] }
+  end
+
+  def test_seo_tags_every_page
+    ["", "talks", "podcasts", "press", "writing", "awards"].each do |p|
+      d = page(p)
+      refute_empty d.at("title").text
+      assert d.at('meta[name="description"]'), "/#{p} description"
+      assert d.at('meta[property="og:title"]'), "/#{p} og:title"
+    end
+    assert File.exist?("_site/sitemap.xml")
+  end
+
+  def test_person_structured_data
+    ld = JSON.parse(page("").at('script[type="application/ld+json"]#person').text)
+    assert_equal "Person", ld["@type"]
+    assert_includes ld["alternateName"], "Jonathan Gottfried"
+    assert_includes ld["sameAs"], "https://github.com/jonmarkgo"
+  end
 end

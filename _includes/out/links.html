@@ -1,0 +1,2 @@
+{%- comment -%} Profiles and email, from site.links in _config.yml {%- endcomment -%}
+<p>{% for l in site.links %}<a class="bl" href="{{ l.url }}">{{ l.label }}/</a>&nbsp;&nbsp; {% endfor %}<a class="pk" href="mailto:{{ site.author.email }}">email</a></p>

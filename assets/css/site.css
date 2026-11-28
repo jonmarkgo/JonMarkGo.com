@@ -86,4 +86,5 @@ blockquote { margin: 6px 0 10px; padding-left: 14px; border-left: 2px solid var(
   .motd { font-size: 10px; }
   .rows li { display: block; margin-bottom: 10px; }
   .rows .d { display: block; }
+  .rows .tag { margin-left: 1ch; }
 }

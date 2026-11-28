@@ -1,0 +1,14 @@
+<script type="application/ld+json" id="person">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author.name | jsonify }},
+  "alternateName": {{ site.author.alternate_names | jsonify }},
+  "jobTitle": "Co-founder",
+  "worksFor": { "@type": "Organization", "name": "Major League Hacking", "url": "https://mlh.io" },
+  "url": {{ site.url | jsonify }},
+  "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
+  "image": {{ "/assets/img/jon-gottfried-headshot-400.jpg" | absolute_url | jsonify }},
+  "sameAs": {{ site.links | map: "url" | jsonify }}
+}
+</script>

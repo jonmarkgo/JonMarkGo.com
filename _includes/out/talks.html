@@ -1,5 +1,10 @@
 {%- comment -%} Talks, newest first. Params: limit (optional), featured_first (optional) {%- endcomment -%}
 {%- assign rows = site.data.talks | sort: "date" | reverse -%}
+{%- if include.featured_first -%}
+  {%- assign featured = rows | where: "featured", true -%}
+  {%- assign rest = rows | where_exp: "t", "t.featured != true" -%}
+  {%- assign rows = featured | concat: rest -%}
+{%- endif -%}
 {%- assign lim = include.limit | default: 100000 -%}
 <ul class="rows">
 {%- for t in rows limit: lim %}

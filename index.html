@@ -2,4 +2,25 @@
 layout: terminal
 title: Jon Gottfried
 ---
-hello
+<div class="motd">┌─────────────────────────────────────────┐
+│  <b>jonmarkgo.com</b>                          │
+│  personal homepage · est. 2010 · NYC    │
+└─────────────────────────────────────────┘
+Last login: {{ site.time | date: "%a %b %-d %Y" }} from new-york</div>
+
+<div id="log">
+  {% include prompt.html cmd="whoami" %}
+  <div class="blk">{% include out/about.html part="whoami" %}</div>
+
+  {% include prompt.html cmd="cat about.txt" %}
+  <div class="blk">{% include out/about.html part="bio" %}</div>
+
+  {% include prompt.html cmd="ls -t talks/ | head -5" %}
+  <div class="blk" id="home-talks">{% include out/talks.html limit=5 featured_first=true %}</div>
+
+  {% include prompt.html cmd="cat awards.txt" %}
+  <div class="blk">{% include out/awards.html %}</div>
+
+  {% include prompt.html cmd="ls ~/links" %}
+  <div class="blk">{% include out/links.html %}</div>
+</div>
