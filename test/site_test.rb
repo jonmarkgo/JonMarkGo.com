@@ -33,4 +33,29 @@ class SiteTest < Minitest::Test
   def test_site_builds
     assert File.exist?("_site/index.html")
   end
+
+  # --- Task 2: layout ---
+
+  def test_layout_basics_on_every_page
+    doc = page("")
+    assert_equal "en", doc.at("html")["lang"]
+    assert doc.at('meta[name="viewport"]')
+    assert doc.at('link[rel="icon"][href$="favicon.svg"]')
+    assert_match(/© #{Time.now.year} Jon Gottfried/, doc.text)
+  end
+
+  def test_404_is_terminal_style
+    doc = page("404.html")
+    assert_match(/command not found/i, doc.text)
+    assert doc.at('a[href="/"]'), "404 links home"
+  end
+
+  def test_internal_links_respect_baseurl
+    Dir["_site_baseurl/**/*.html"].each do |f|
+      Nokogiri::HTML(File.read(f)).css("a[href^='/'], link[href^='/'], script[src^='/'], img[src^='/']").each do |n|
+        v = n["href"] || n["src"]
+        assert v.start_with?("/JonMarkGo.com"), "#{f}: #{v} skips relative_url"
+      end
+    end
+  end
 end

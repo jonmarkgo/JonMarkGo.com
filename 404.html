@@ -1,0 +1,18 @@
+---
+layout: terminal
+title: Not found
+description: That page doesn't exist.
+permalink: /404.html
+sitemap: false
+---
+{% include prompt.html cmd="cd $REQUEST" %}
+<div class="blk">
+  <p><span class="pk">bash: cd: no such file or directory — command not found.</span></p>
+  <p>Try <a href="{{ '/' | relative_url }}">~</a> (home), or one of:
+    <a href="{{ '/talks/' | relative_url }}">talks</a> ·
+    <a href="{{ '/podcasts/' | relative_url }}">podcasts</a> ·
+    <a href="{{ '/press/' | relative_url }}">press</a> ·
+    <a href="{{ '/writing/' | relative_url }}">writing</a> ·
+    <a href="{{ '/about/' | relative_url }}">about</a> ·
+    <a href="{{ '/contact/' | relative_url }}">contact</a></p>
+</div>
