@@ -27,3 +27,11 @@ test("notFoundHtml escapes input", () => {
   assert.ok(!html.includes("<img"));
   assert.ok(html.includes("&lt;img"));
 });
+
+test("commands shown on screen work when typed", () => {
+  for (const [typed, id] of [
+    ["ls -t talks/", "talks"], ["ls -t talks/ | head -5", "talks"], ["ls -t podcasts/", "podcasts"],
+    ["ls -t writing/", "writing"], ["ls ~/links", "contact"], ["cat press.log", "press"],
+    ["cat awards.txt", "awards"], ["help me", "help"],
+  ]) assert.deepEqual(resolveCommand(typed, avail), { kind: "template", id }, typed);
+});

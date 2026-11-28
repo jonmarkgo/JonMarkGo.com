@@ -6,7 +6,7 @@
   <li data-date="{{ p.date }}"><span class="d">{{ p.date | slice: 0, 7 }}</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %} <span class="meta">— {{ p.outlet }}</span></span><span></span></li>
 {%- endfor %}
 </ul>
-{% include more.html total=rows.size shown=include.limit path="/press/" label="press" %}
+{% include more.html total=rows.size shown=include.limit path="/press/" %}
 {%- else -%}
 <p class="dim">{{ rows.size }} articles, {{ rows.last.date | slice: 0, 4 }}–{{ rows.first.date | slice: 0, 4 }}</p>
 {%- assign years = rows | group_by_exp: "p", "p.date | slice: 0, 4" -%}

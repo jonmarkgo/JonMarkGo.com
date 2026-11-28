@@ -4,20 +4,32 @@
 
 export const ALIASES = {
   ls: "help", man: "help", "?": "help",
-  whoami: "about", "cat about.txt": "about", "cat bio.txt": "about",
-  "cat awards.txt": "awards", "cat press.log": "press", "cat contact.txt": "contact",
+  whoami: "about", bio: "about", links: "contact",
 };
 
 const PROMPT_HTML =
   '<span class="p">jon@nyc<span class="dim">:</span><span class="path">~</span>$</span> ';
 
+// Accepts what the page shows ("ls -t talks/ | head -5", "cat press.log", "ls ~/links"),
+// plain names ("talks"), and a known command followed by junk ("help me").
 export function resolveCommand(input, available) {
   const cmd = input.trim().toLowerCase().replace(/\s+/g, " ");
   if (!cmd) return { kind: "empty" };
   if (cmd === "clear") return { kind: "clear" };
-  const id = /^sudo( |$)/.test(cmd) ? "sudo" : (ALIASES[cmd] ?? cmd);
-  if (available.includes(id)) return { kind: "template", id };
-  return { kind: "notfound", name: cmd.split(" ")[0] };
+  if (/^sudo( |$)/.test(cmd)) return available.includes("sudo") ? { kind: "template", id: "sudo" } : { kind: "notfound", name: "sudo" };
+
+  const known = (name) => {
+    const id = ALIASES[name] ?? name;
+    return available.includes(id) ? id : null;
+  };
+  const words = cmd.split("|")[0].trim().split(" ");
+  const [first] = words;
+  const last = words[words.length - 1].replace(/^~\//, "").replace(/\/$/, "").replace(/\.(txt|log|md)$/, "");
+
+  const id = known(words.join(" ")) ??
+    ((first === "ls" || first === "cat") && words.length > 1 ? known(last) : null) ??
+    known(first);
+  return id ? { kind: "template", id } : { kind: "notfound", name: first };
 }
 
 const escapeHtml = (s) =>
@@ -55,7 +67,10 @@ export function initTerminal(doc) {
   });
   doc.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-run]");
-    if (chip) { run(chip.dataset.run); input.focus({ preventScroll: true }); }
+    if (!chip) return;
+    run(chip.dataset.run);
+    // Don't pop the on-screen keyboard over the output on phones.
+    if (doc.defaultView.matchMedia("(pointer: fine)").matches) input.focus({ preventScroll: true });
   });
   doc.querySelectorAll("[data-js]").forEach((el) => { el.hidden = false; });
 }

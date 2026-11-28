@@ -39,7 +39,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .foot { margin-top: 56px; font-size: 13px; }
 
 /* prompt lines and output blocks */
-.line { margin: 0; }
+.line { margin: 0; font-weight: 400; }
 .p { color: var(--green); }
 .p .path { color: var(--blue); }
 .blk { margin: 2px 0 24px; }

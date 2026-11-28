@@ -589,7 +589,7 @@ gh api -X POST repos/jonmarkgo/JonMarkGo.com/pages -f "source[branch]=main" -f "
 gh api repos/jonmarkgo/JonMarkGo.com/pages/builds/latest --jq .status   # repeat until "built"
 ```
 
-- [ ] **Step 3: Preview** at `https://jonmarkgo.github.io/JonMarkGo.com/`. Check every page, a click on every command chip, the headshot download, and an old URL such as `/JonMarkGo.com/category/press/page/7/`. Expected: no broken links or assets.
+- [ ] **Step 3: Preview** at `https://jonmarkgo.github.io/JonMarkGo.com/`. Check every page, a click on every command chip, and the headshot download. Check that the module is served as JavaScript: `curl -sI https://jonmarkgo.github.io/JonMarkGo.com/assets/js/terminal.mjs | grep -i content-type`. Expected: no broken links or assets. Don't test old-URL redirects here: on the preview they point at `https://jonmarkgo.com/JonMarkGo.com/...` because `site.url` is the production domain. They're checked after cutover in Step 7.
 
 - [ ] **Step 4: Back up and inspect the current Cloudflare DNS for jonmarkgo.com.** Load the `plugin_cloudflare_cloudflare:cf-cli` skill for the `cf` syntax. Export every record to `research/dns-backup-2026-11-28.json` (local only). List which records serve the website (the apex and `www` A/AAAA/CNAME records pointing at WP Engine) and which serve email (MX, SPF/DKIM/DMARC TXT, Email Routing). **Don't touch the email records.**
 

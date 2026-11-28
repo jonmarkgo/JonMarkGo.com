@@ -6,5 +6,5 @@
   <li data-date="{{ w.date }}"><span class="d">{{ w.date | slice: 0, 7 }}</span><span><a href="{{ w.url }}">{{ w.title }}</a> <span class="meta">— {{ w.venue }}</span></span><span></span></li>
 {%- endfor %}
 </ul>
-{%- if include.limit %}{% include more.html total=rows.size shown=include.limit path="/writing/" label="writing" %}{% endif %}
+{%- if include.limit %}{% include more.html total=rows.size shown=include.limit path="/writing/" %}{% endif %}
 <p class="dim">Everything else: <a href="https://dev.to/jonmarkgo">dev.to/jonmarkgo</a></p>

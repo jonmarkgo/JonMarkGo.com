@@ -18,6 +18,12 @@ links:
   - label: dev.to
     url: https://dev.to/jonmarkgo
 
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/jon-gottfried-headshot-400.jpg
+
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

@@ -10,8 +10,8 @@ redirect_from:
 └─────────────────────────────────────────┘
 Last login: {{ site.time | date: "%a %b %-d %Y" }} from new-york</div>
 
-<div id="log">
-  {% include prompt.html cmd="whoami" %}
+<div id="log" aria-live="polite">
+  {% include prompt.html cmd="whoami" tag="h1" %}
   <div class="blk">{% include out/about.html part="whoami" %}</div>
 
   {% include prompt.html cmd="cat about.txt" %}
@@ -31,13 +31,13 @@ Last login: {{ site.time | date: "%a %b %-d %Y" }} from new-york</div>
 <div class="hint" hidden data-js>try: <button class="cmd" data-run="help">help</button> · <button class="cmd" data-run="talks">talks</button> · <button class="cmd" data-run="podcasts">podcasts</button> · <button class="cmd" data-run="press">press</button> · <button class="cmd" data-run="writing">writing</button></div>
 
 <template id="cmd-help"><div class="blk">{% include out/help.html %}</div></template>
-<template id="cmd-about"><div class="blk">{% include out/about.html %}</div></template>
+<template id="cmd-about"><div class="blk">{% include out/about.html %}<p class="dim">also at <a href="{{ '/about/' | relative_url }}">/about/</a></p></div></template>
 <template id="cmd-talks"><div class="blk">{% include out/talks.html limit=10 %}</div></template>
 <template id="cmd-podcasts"><div class="blk">{% include out/podcasts.html limit=10 %}</div></template>
 <template id="cmd-writing"><div class="blk">{% include out/writing.html limit=10 %}</div></template>
 <template id="cmd-press"><div class="blk">{% include out/press.html limit=10 %}</div></template>
-<template id="cmd-awards"><div class="blk">{% include out/awards.html %}</div></template>
-<template id="cmd-contact"><div class="blk">{% include out/contact.html %}</div></template>
+<template id="cmd-awards"><div class="blk">{% include out/awards.html %}<p class="dim">also at <a href="{{ '/awards/' | relative_url }}">/awards/</a></p></div></template>
+<template id="cmd-contact"><div class="blk">{% include out/contact.html %}<p class="dim">also at <a href="{{ '/contact/' | relative_url }}">/contact/</a></p></div></template>
 <template id="cmd-sudo"><div class="blk">{% include out/sudo.html %}</div></template>
 
 <script type="module">

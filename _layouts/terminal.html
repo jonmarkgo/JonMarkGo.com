@@ -18,7 +18,7 @@
       {% unless page.url == "/" %}<span class="dim">/{{ page.url | remove_first: "/" | remove: "/" }}</span>{% endunless %}
     </header>
     <main>
-      {% if page.command %}{% include prompt.html cmd=page.command %}{% endif %}
+      {% if page.command %}{% include prompt.html cmd=page.command tag="h1" %}{% endif %}
       {{ content }}
     </main>
     <footer class="foot dim">© {{ site.time | date: "%Y" }} Jon Gottfried</footer>

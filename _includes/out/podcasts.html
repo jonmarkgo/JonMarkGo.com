@@ -10,4 +10,4 @@
   <li data-date="{{ p.date }}"><span class="d">{{ p.date | slice: 0, 7 }}</span><span>{% if p.url %}<a href="{{ p.url }}">{{ p.show }}</a>{% else %}{{ p.show }}{% endif %} <span class="meta">— {{ p.title }}</span></span><span></span></li>
 {%- endfor %}
 </ul>
-{%- if include.limit %}{% include more.html total=guest.size shown=include.limit path="/podcasts/" label="podcasts" %}{% endif -%}
+{%- if include.limit %}{% include more.html total=guest.size shown=include.limit path="/podcasts/" %}{% endif -%}

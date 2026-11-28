@@ -1,3 +1,4 @@
+# Dates must be quoted strings: date: "2024-05" (YYYY, YYYY-MM or YYYY-MM-DD).
 # Fields: date, show, title (episode), optional: url, host (true for Jon's own show)
 - date: "2023"
   show: The State of Developer Education

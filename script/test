@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+bundle exec ruby -Itest test/data_test.rb
 bundle exec jekyll build --quiet
 bundle exec jekyll build --quiet -d _site_baseurl --baseurl /JonMarkGo.com
 bundle exec ruby -Itest test/site_test.rb

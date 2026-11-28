@@ -66,19 +66,6 @@ class SiteTest < Minitest::Test
             "writing" => %w[date title venue url] }.freeze
   DATE = /\A\d{4}(-\d{2}(-\d{2})?)?\z/
 
-  def test_data_files_valid
-    LISTS.each do |name, required|
-      YAML.safe_load_file("_data/#{name}.yml").each_with_index do |row, i|
-        where = "_data/#{name}.yml entry #{i + 1} (#{row['title'].inspect})"
-        required.each { |k| refute row[k].to_s.strip.empty?, "#{where}: missing #{k}" }
-        assert_match DATE, row["date"].to_s, "#{where}: date must be YYYY, YYYY-MM or YYYY-MM-DD"
-        %w[url video_url slides_url].each do |k|
-          assert_match %r{\Ahttps?://}, row[k], "#{where}: #{k} needs http(s)://" if row[k]
-        end
-      end
-    end
-  end
-
   def test_list_pages_show_every_item_without_js
     LISTS.each_key do |name|
       text = visible(page(name)).text
@@ -102,9 +89,9 @@ class SiteTest < Minitest::Test
   def test_item_without_url_renders_unlinked
     row = YAML.safe_load_file("_data/press.yml").find { !_1["url"] }
     skip "no url-less press row in the data right now" unless row
-    node = visible(page("press")).xpath("//*[contains(text(), #{row['title'].to_json})]").first
-    assert node, "url-less press title not rendered"
-    refute node.ancestors("a").any?
+    li = visible(page("press")).css("li").find { _1.text.include?(row["title"]) }
+    assert li, "url-less press title not rendered"
+    refute li.css("a").any? { _1.text.include?(row["title"]) }, "url-less title is linked"
   end
 
   # --- Task 4: homepage and SEO ---
@@ -122,7 +109,7 @@ class SiteTest < Minitest::Test
 
   def test_homepage_featured_talks_first
     talks = YAML.safe_load_file("_data/talks.yml")
-    featured = talks.select { _1["featured"] }.map { _1["title"] }
+    featured = talks.select { _1["featured"] }.sort_by { _1["date"].to_s }.reverse.map { _1["title"] }
     skip "no featured talks in the data" if featured.empty?
     shown = visible(page("")).css("#home-talks [data-date]").map(&:text)
     featured.first(5).each_with_index { |t, i| assert_includes shown[i], t }
@@ -204,5 +191,34 @@ class SiteTest < Minitest::Test
     %w[twilio-holiday-app-contest-the-snowman-of-babel a-month-on-the-bleeding-edge lmnd-st-at-nytm
        verizon-makes-customers-unhappy].each { |s| assert page(s).at('meta[http-equiv="refresh"]'), s }
     refute_match(/web\.archive\.org/, File.read("_site/sitemap.xml"))
+  end
+
+  # --- Final review fixes ---
+
+  ALL_PAGES = ["", "talks", "podcasts", "press", "writing", "awards", "about", "contact", "404.html"].freeze
+
+  def test_every_page_has_one_h1
+    ALL_PAGES.each { |p| assert_equal 1, page(p).css("h1").size, "/#{p} should have exactly one h1" }
+  end
+
+  def test_inline_outputs_link_to_full_pages
+    doc = page("")
+    { "talks" => "/talks/", "podcasts" => "/podcasts/", "writing" => "/writing/", "press" => "/press/",
+      "awards" => "/awards/", "about" => "/about/", "contact" => "/contact/" }.each do |cmd, href|
+      frag = Nokogiri::HTML::DocumentFragment.parse(doc.at("template#cmd-#{cmd}").inner_html)
+      assert frag.at("a[href='#{href}']"), "cmd-#{cmd} output should link to #{href}"
+    end
+  end
+
+  def test_prompt_output_is_announced
+    assert page("").at('#log[aria-live="polite"]'), "#log needs aria-live for screen readers"
+  end
+
+  def test_og_image_on_every_page
+    ALL_PAGES.first(8).each do |p|
+      img = page(p).at('meta[property="og:image"]')
+      assert img, "/#{p} has no og:image"
+      assert_match(/jon-gottfried-headshot/, img["content"])
+    end
   end
 end

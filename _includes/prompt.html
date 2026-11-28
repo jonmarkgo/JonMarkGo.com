@@ -1,1 +1,2 @@
-<p class="line"><span class="p">jon@nyc<span class="dim">:</span><span class="path">~</span>$</span> {{ include.cmd }}</p>
+{%- assign tag = include.tag | default: "p" -%}
+<{{ tag }} class="line"><span class="p">jon@nyc<span class="dim">:</span><span class="path">~</span>$</span> {{ include.cmd }}</{{ tag }}>
