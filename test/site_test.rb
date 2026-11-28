@@ -188,4 +188,21 @@ class SiteTest < Minitest::Test
     end
     assert doc.at('label[for="prompt-input"], label input#prompt-input'), "prompt input needs a label"
   end
+
+  # --- Task 8: old WordPress URLs ---
+
+  OLD = { "so-long-and-thanks-for-all-the-shirts" => %r{\Ahttps://web\.archive\.org/},
+          "category/press/page/7" => %r{/press/\z}, "articles/page/3" => %r{/writing/\z},
+          "projects" => %r{/\z}, "category/twilio" => %r{/writing/\z} }.freeze
+
+  def test_old_urls_redirect
+    OLD.each do |path, target|
+      refresh = page(path).at('meta[http-equiv="refresh"]')
+      assert refresh, "/#{path}/ has no redirect"
+      assert_match target, refresh["content"][/url=(.*)\z/i, 1]
+    end
+    %w[twilio-holiday-app-contest-the-snowman-of-babel a-month-on-the-bleeding-edge lmnd-st-at-nytm
+       verizon-makes-customers-unhappy].each { |s| assert page(s).at('meta[http-equiv="refresh"]'), s }
+    refute_match(/web\.archive\.org/, File.read("_site/sitemap.xml"))
+  end
 end
