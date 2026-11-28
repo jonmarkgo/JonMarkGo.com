@@ -1,0 +1,34 @@
+title: Jon Gottfried
+description: Co-founder of Major League Hacking. Talks, podcasts, press, writing and awards.
+url: "https://jonmarkgo.com"
+lang: en
+
+mlh_start_year: 2013
+
+author:
+  name: Jon Gottfried
+  alternate_names:
+    - Jonathan Gottfried
+    - jonmarkgo
+  email: hello@jonmarkgo.com
+
+links:
+  - label: github
+    url: https://github.com/jonmarkgo
+  - label: dev.to
+    url: https://dev.to/jonmarkgo
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-redirect-from
+
+exclude:
+  - research
+  - docs
+  - test
+  - script
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md

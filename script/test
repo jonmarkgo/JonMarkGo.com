@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Build the site twice (root and the GitHub Pages project subpath) and run all tests.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bundle exec jekyll build --quiet
+bundle exec jekyll build --quiet -d _site_baseurl --baseurl /JonMarkGo.com
+bundle exec ruby -Itest test/site_test.rb
+node --test "test/*.test.mjs"
