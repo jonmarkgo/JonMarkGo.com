@@ -1,0 +1,9 @@
+research/
+.superpowers/
+_site/
+_site_baseurl/
+.jekyll-cache/
+.sass-cache/
+vendor/
+.bundle/
+.DS_Store
