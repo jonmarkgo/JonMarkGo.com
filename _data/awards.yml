@@ -1,14 +1,26 @@
 # Dates must be quoted strings: date: "2024-05" (YYYY, YYYY-MM or YYYY-MM-DD).
 # Fields: date, title, issuer, optional: url
 - date: "2017-01"
-  title: 30 Under 30, Education
-  issuer: Forbes
-  url: https://www.edsurge.com/news/2017-01-03-forbes-30-under-30-education-leaders-to-learn-from-in-2017
+  title: "30 Under 30: Education (with Mike Swift)"
+  issuer: "Forbes"
+  url: "https://www.edsurge.com/news/2017-01-03-forbes-30-under-30-education-leaders-to-learn-from-in-2017"
 - date: "2017"
-  title: 40 Under Forty
-  issuer: Stony Brook University
-  url: https://www.stonybrook.edu/advancement/alumni/events-and-reunions/40underforty/honorees/2017/jonathan-gottfried.html
+  title: "40 Under Forty honoree, Entrepreneurship"
+  issuer: "Stony Brook University Alumni"
+  url: "https://www.stonybrook.edu/advancement/alumni/events-and-reunions/40underforty/honorees/2017/jonathan-gottfried.html"
+- date: "2012-04-09"
+  title: "Betabeat's Spring 2012 Most Poachable Players in Tech"
+  issuer: "Betabeat (NY Observer)"
+  url: "http://betabeat.com/2012/04/betabeats-spring-2012-most-poachable-players-in-tech/"
 - date: "2011-05-22"
-  title: TechCrunch Disrupt NYC Hackathon, runner-up (joysti.cc)
-  issuer: TechCrunch
-  url: https://techcrunch.com/2011/05/22/another-hackathon-runner-up-lets-you-control-human-chess-pieces-via-iphone/
+  title: "TechCrunch Disrupt NYC 2011 Hackathon runner-up: joysti.cc (with Jarod Reyes)"
+  issuer: "TechCrunch Disrupt"
+  url: "https://techcrunch.com/2011/05/22/another-hackathon-runner-up-lets-you-control-human-chess-pieces-via-iphone/"
+- date: "2011-03-13"
+  title: "StartupBus 2011 finalist: Lemonade Stand (NYC bus to SXSW)"
+  issuer: "StartupBus"
+  url: "https://observer.com/2011/03/finalists-announced-for-startup-bus-competition/"
+- date: "2010-12-20"
+  title: "Twilio Developer Contest winner (holiday): \"The Snowman of Babel\""
+  issuer: "Twilio"
+  url: "https://www.twilio.com/en-us/blog/jonathan-gottfried-and-adam-purkiss-are-the-latest-twilio-developer-contest-winners-html"

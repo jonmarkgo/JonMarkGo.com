@@ -5,13 +5,13 @@ description: Bios and headshot for event organizers and press. Jon Gottfried, co
 command: cat bio.txt
 permalink: /about/
 ---
-{%- comment -%} Bio copy is placeholder until Jon approves it (plan Task 7). {%- endcomment -%}
+{%- comment -%} Interim bios approved by Jon 2026-11-28; a better bio is coming. {%- endcomment -%}
 <div class="blk">
   <h2>Short bio <button class="cmd" data-copy="#bio-short" hidden>copy</button></h2>
-  <blockquote id="bio-short">Jon Gottfried is co-founder of Major League Hacking (MLH), the community where developers learn by building. Since 2013 he has helped grow MLH from student hackathons into a developer community that now includes DEV. He hosts The State of Developer Education podcast and was named to the Forbes 30 Under 30 list in Education.</blockquote>
+  <blockquote id="bio-short">Jon Gottfried co-founded Major League Hacking (MLH) in 2013 to help developers learn by building. In February 2026, MLH acquired DEV, the developer community platform. Before MLH, he was a developer evangelist at Twilio. Jon was named to the Forbes 30 Under 30 list for Education in 2017. He lives in New York.</blockquote>
 
   <h2>Long bio <button class="cmd" data-copy="#bio-long" hidden>copy</button></h2>
-  <blockquote id="bio-long">Jon Gottfried is co-founder of Major League Hacking (MLH), the community where developers learn by building. Since co-founding MLH in 2013, he has worked on hackathons, the MLH Fellowship and developer education programs, and in 2026 MLH acquired the developer community platform DEV. He speaks and writes about hackathons, developer relations and building communities that last, at events including SXSW, DevRelCon, All Things Open and SREcon, and on podcasts such as Software Engineering Daily and the Stack Overflow Podcast. He also hosts MLH's podcast, The State of Developer Education. Before MLH, Jon was a developer evangelist at Twilio. In 2017 he was named to the Forbes 30 Under 30 list in Education and to Stony Brook University's 40 Under Forty. He lives in New York, and in 2023 he competed on The Great American Baking Show.</blockquote>
+  <blockquote id="bio-long"><p>Jon Gottfried co-founded Major League Hacking (MLH) in 2013 to help developers learn by building. In February 2026, MLH acquired DEV, the developer community platform. Before MLH, Jon was a developer evangelist at Twilio, where he once built a Twilio app live on stage at the 2012 Dublin Web Summit.</p><p>Jon speaks about hackathons, developer relations and developer education. He gave the opening keynote at GitHub Field Day NYC 2024, spoke at DevRelCon London 2023 and SREcon23 Americas, served as MC of DevRelCon New York 2025, and appeared at SXSW in 2018 and 2019. He has been a guest on Software Engineering Daily, The Stack Overflow Podcast and Developer Voices, and he hosts MLH's podcast, The State of Developer Education.</p><p>In 2017 he was named to the Forbes 30 Under 30 list for Education and to Stony Brook University's 40 Under Forty. He lives in New York and competed on The Great American Baking Show in 2023.</p></blockquote>
 
   <h2>Headshot</h2>
   <img class="headshot" src="{{ '/assets/img/jon-gottfried-headshot-400.jpg' | relative_url }}" width="267" height="400" alt="Jon Gottfried, smiling, in a parrot-print shirt">
@@ -24,7 +24,7 @@ permalink: /about/
     if (!navigator.clipboard) return;
     b.hidden = false;
     b.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(document.querySelector(b.dataset.copy).textContent.trim());
+      await navigator.clipboard.writeText(document.querySelector(b.dataset.copy).innerText.trim());
       b.textContent = "copied";
       setTimeout(() => (b.textContent = "copy"), 1500);
     });

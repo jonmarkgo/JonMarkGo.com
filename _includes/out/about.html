@@ -1,8 +1,8 @@
-{%- comment -%} who Jon is. Param: part = "whoami" | "bio" | (empty = both). Copy is placeholder until Jon approves it (plan Task 7). {%- endcomment -%}
+{%- comment -%} who Jon is. Param: part = "whoami" | "bio" | (empty = both). Interim copy approved by Jon 2026-11-28; a better bio is coming. {%- endcomment -%}
 {%- assign years = site.time | date: "%Y" | minus: site.mlh_start_year -%}
 {%- unless include.part == "bio" %}
-<p>Jon Gottfried — co-founder, <a href="https://mlh.io">Major League Hacking</a> <span class="dim">({{ site.mlh_start_year }}–present)</span></p>
+<p>Jon Gottfried — co-founder of <a href="https://mlh.io">Major League Hacking</a>, helping developers learn by building for {{ years }} years. New York.</p>
 {%- endunless %}
 {%- unless include.part == "whoami" %}
-<p>I co-founded Major League Hacking in {{ site.mlh_start_year }} and have spent the {{ years }} years since helping developers learn by building: at hackathons, in the MLH Fellowship, and now on <a href="https://dev.to">DEV</a>.<br><span class="dim">Before that: developer evangelist at Twilio. Lives in New York.</span></p>
+<p>Hi, I'm Jon. I co-founded Major League Hacking in {{ site.mlh_start_year }} to help developers learn by building, and MLH now includes <a href="https://dev.to">DEV</a>, which we acquired in February 2026. Previously, I was a Twilio developer evangelist. I live in New York and once baked on The Great American Baking Show.</p>
 {%- endunless %}
