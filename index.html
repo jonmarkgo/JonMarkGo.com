@@ -24,3 +24,21 @@ Last login: {{ site.time | date: "%a %b %-d %Y" }} from new-york</div>
   {% include prompt.html cmd="ls ~/links" %}
   <div class="blk">{% include out/links.html %}</div>
 </div>
+
+<label class="prompt" for="prompt-input" hidden data-js>{% include prompt.html cmd="" %}<input id="prompt-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command, like help"></label>
+<div class="hint" hidden data-js>try: <button class="cmd" data-run="help">help</button> · <button class="cmd" data-run="talks">talks</button> · <button class="cmd" data-run="podcasts">podcasts</button> · <button class="cmd" data-run="press">press</button> · <button class="cmd" data-run="writing">writing</button></div>
+
+<template id="cmd-help"><div class="blk">{% include out/help.html %}</div></template>
+<template id="cmd-about"><div class="blk">{% include out/about.html %}</div></template>
+<template id="cmd-talks"><div class="blk">{% include out/talks.html limit=10 %}</div></template>
+<template id="cmd-podcasts"><div class="blk">{% include out/podcasts.html limit=10 %}</div></template>
+<template id="cmd-writing"><div class="blk">{% include out/writing.html limit=10 %}</div></template>
+<template id="cmd-press"><div class="blk">{% include out/press.html limit=10 %}</div></template>
+<template id="cmd-awards"><div class="blk">{% include out/awards.html %}</div></template>
+<template id="cmd-contact"><div class="blk">{% include out/contact.html %}</div></template>
+<template id="cmd-sudo"><div class="blk">{% include out/sudo.html %}</div></template>
+
+<script type="module">
+  import { initTerminal } from "{{ '/assets/js/terminal.mjs' | relative_url }}";
+  initTerminal(document);
+</script>

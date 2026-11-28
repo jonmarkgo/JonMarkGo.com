@@ -178,4 +178,14 @@ class SiteTest < Minitest::Test
     assert doc.at('a[href="mailto:hello@jonmarkgo.com"]')
     assert_match(/speaking/i, doc.text)
   end
+
+  # --- Task 6: interactive prompt ---
+
+  def test_homepage_has_command_templates
+    doc = page("")
+    %w[help about talks podcasts writing press awards contact sudo].each do |c|
+      assert doc.at("template#cmd-#{c}"), "missing template cmd-#{c}"
+    end
+    assert doc.at('label[for="prompt-input"], label input#prompt-input'), "prompt input needs a label"
+  end
 end
